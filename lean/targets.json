@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-204549-0421-BraunBrueggeFacetSumConjecture51",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the following conjunction true?\n\n1. For every integer $k\\ge 2$, put $n=2k$. If $a+b+c=n+1$, then $F(a,b,c)\\le F(n-1,1,1)$, so the maximum is attained at $(n-1,1,1)$.\n2. For every integer $k\\ge 3$, put $n=2k-1$. If $a+b+c=n+1$, then $F(a,b,c)\\le F(n-3,2,2)$, so the maximum is attained at $(n-3,2,2)$.\n3. For every such triple with $c\\ge 3$, we have $F(a,b,c)\\le F(a+2,b,c-2)$.\n4. For every such triple with $c\\ge 3$ and $c\\le b-2$, we have $F(a,b,c)\\le F(a+2,b-2,c)$.\n\nThe last condition ensures that the second transfer preserves the ordering of the coordinates.",
+          "title": "Braun–Bruegge Conjecture 5.1 on facet sums for symmetric edge polytopes",
+          "value": "The endpoint bounds determine the maximum of the three-coordinate binomial sum at fixed total length, and the two monotonicity assertions control its change under transfers that increase the largest coordinate."
+        },
+        "zh": {
+          "statement": "以下四条断言是否都成立？\n\n1. 对每个整数 $k\\ge 2$，令 $n=2k$。若 $a+b+c=n+1$，则 $F(a,b,c)\\le F(n-1,1,1)$，故最大值在 $(n-1,1,1)$ 处取得。\n2. 对每个整数 $k\\ge 3$，令 $n=2k-1$。若 $a+b+c=n+1$，则 $F(a,b,c)\\le F(n-3,2,2)$，故最大值在 $(n-3,2,2)$ 处取得。\n3. 对每个满足前述假设且 $c\\ge 3$ 的三元组，均有 $F(a,b,c)\\le F(a+2,b,c-2)$。\n4. 对每个满足前述假设且 $c\\ge 3$、$c\\le b-2$ 的三元组，均有 $F(a,b,c)\\le F(a+2,b-2,c)$。\n\n最后一个条件保证第二种转移保持坐标的大小顺序。",
+          "title": "Braun–Bruegge 关于对称边多面体棱面计数和式的猜想 5.1",
+          "value": "两条端点上界确定总长度固定时三坐标二项式系数和的最大值，两条单调性断言刻画向最大坐标转移长度时和式的变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Braun",
+          "Kaitlin Bruegge"
+        ],
+        "locator": "§5, Conjecture 5.1, p. 19, all four assertions. The function F is defined in Proposition 4.4, §4, p. 10.",
+        "path": "README.md",
+        "prior_credit": "Braun and Bruegge formulated Conjecture 5.1 after establishing the separate upper bound in Theorem 4.9, and report computational evidence for n ≤ 399. The fixed TrureTuring declaration result proves the complete conjunction with the same definitions and hypotheses.",
+        "revision": "dd4822662bf12c8475a889ceef93be9829492aff",
+        "sha256": "dd2ca40f3fe8687e065d0e2f015ec8c1d9905af1d801f35adc230061564be956"
+      },
+      "state": "preparing",
+      "target_digest": "f0c624b8226da3f4590aaba6f41ed35b56120880978b7729036b32e7b9ac2640"
+    }
+  }
 }
