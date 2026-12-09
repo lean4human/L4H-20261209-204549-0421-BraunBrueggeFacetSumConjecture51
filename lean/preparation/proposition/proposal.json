@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a\\ge b\\ge c\\ge 1$ be positive integers, all even or all odd. Define the three-coordinate specialization of the facet-counting sum from Proposition 4.4 by",
+      "id": "ordered-common-parity-domain",
+      "lean_fragment": "def BraunBrueggeFacetSum.Admissible (a b c : ℕ) : Prop :=\n  b ≤ a ∧ c ≤ b ∧ 1 ≤ c ∧ a % 2 = b % 2 ∧ b % 2 = c % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a\\ge b\\ge c\\ge 1$ be positive integers, all even or all odd. Define the three-coordinate specialization of the facet-counting sum from Proposition 4.4 by\n$$F(a,b,c)=\\sum_{j=0}^{c}\\binom{c}{j}\\binom{b}{(b-c)/2+j}\\binom{a}{(a-c)/2+j}.$$",
+      "id": "three-coordinate-binomial-sum",
+      "lean_fragment": "def BraunBrueggeFacetSum.F (a b c : ℕ) : ℕ :=\n  ∑ j ∈ Finset.range (c + 1), c.choose j * b.choose ((b - c) / 2 + j) * a.choose ((a - c) / 2 + j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every integer $k\\ge 2$, put $n=2k$. If $a+b+c=n+1$, then $F(a,b,c)\\le F(n-1,1,1)$, so the maximum is attained at $(n-1,1,1)$.",
+      "id": "even-n-endpoint",
+      "lean_fragment": "  (∀ k : ℕ, 2 ≤ k → ∀ a b c : ℕ, BraunBrueggeFacetSum.Admissible a b c → a + b + c = 2 * k + 1 →\n      BraunBrueggeFacetSum.F a b c ≤ BraunBrueggeFacetSum.F (2 * k - 1) 1 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every integer $k\\ge 3$, put $n=2k-1$. If $a+b+c=n+1$, then $F(a,b,c)\\le F(n-3,2,2)$, so the maximum is attained at $(n-3,2,2)$.",
+      "id": "odd-n-endpoint",
+      "lean_fragment": "    (∀ k : ℕ, 3 ≤ k → ∀ a b c : ℕ, BraunBrueggeFacetSum.Admissible a b c → a + b + c = 2 * k - 1 + 1 →\n      BraunBrueggeFacetSum.F a b c ≤ BraunBrueggeFacetSum.F (2 * k - 1 - 3) 2 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. For every such triple with $c\\ge 3$, we have $F(a,b,c)\\le F(a+2,b,c-2)$.",
+      "id": "transfer-from-third",
+      "lean_fragment": "    (∀ a b c : ℕ, BraunBrueggeFacetSum.Admissible a b c → 3 ≤ c → BraunBrueggeFacetSum.F a b c ≤ BraunBrueggeFacetSum.F (a + 2) b (c - 2)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4. For every such triple with $c\\ge 3$ and $c\\le b-2$, we have $F(a,b,c)\\le F(a+2,b-2,c)$.",
+      "id": "transfer-from-second",
+      "lean_fragment": "    (∀ a b c : ℕ, BraunBrueggeFacetSum.Admissible a b c → 3 ≤ c → c ≤ b - 2 → BraunBrueggeFacetSum.F a b c ≤ BraunBrueggeFacetSum.F (a + 2) (b - 2) c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dd4822662bf12c8475a889ceef93be9829492aff",
+  "reading": {
+    "en": {
+      "contribution": "The two endpoint bounds give attained maxima on the common-parity domain. The two nondecrease assertions hold for all admissible triples in their stated transfer domains. The formal statement records the exact binomial indices and the order condition on the second transfer.",
+      "credit": "Benjamin Braun and Kaitlin Bruegge posed all four assertions in Conjecture 5.1 of arXiv:2201.13303v4. They reported SageMath evidence for n ≤ 399. TrureTuring records a Lean proof of the complete conjunction at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Proposition 4.4 expresses a facet count as a sum of products of binomial coefficients. The conjecture asks which ordered triples maximize this sum for a fixed total and how the sum changes when length is transferred to the largest entry.",
+      "statement": "Is the following conjunction true?\n\n1. For every integer $k\\ge 2$, put $n=2k$. If $a+b+c=n+1$, then $F(a,b,c)\\le F(n-1,1,1)$, so the maximum is attained at $(n-1,1,1)$.\n2. For every integer $k\\ge 3$, put $n=2k-1$. If $a+b+c=n+1$, then $F(a,b,c)\\le F(n-3,2,2)$, so the maximum is attained at $(n-3,2,2)$.\n3. For every such triple with $c\\ge 3$, we have $F(a,b,c)\\le F(a+2,b,c-2)$.\n4. For every such triple with $c\\ge 3$ and $c\\le b-2$, we have $F(a,b,c)\\le F(a+2,b-2,c)$.\n\nThe last condition ensures that the second transfer preserves the ordering of the coordinates.",
+      "title": "Braun–Bruegge Conjecture 5.1 on facet sums for symmetric edge polytopes"
+    },
+    "zh": {
+      "contribution": "两条端点上界给出共同奇偶性定义域内可达到的最大值。两条单调性断言各自适用于满足相应转移条件的任意三元组。形式化保留了二项式系数的准确下标和第二种转移的保序条件。",
+      "credit": "Benjamin Braun 和 Kaitlin Bruegge 在 arXiv:2201.13303v4 的猜想 5.1 中提出这四条断言，并报告 n ≤ 399 的 SageMath 核算。TrureTuring 在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 登记了整个合取命题的 Lean 证明。",
+      "motivation": "命题 4.4 用二项式系数乘积的和表示棱面数。猜想询问总长度固定时哪些有序三元组达到最大值，以及将长度转移到最大坐标时和式如何变化。",
+      "statement": "以下四条断言是否都成立？\n\n1. 对每个整数 $k\\ge 2$，令 $n=2k$。若 $a+b+c=n+1$，则 $F(a,b,c)\\le F(n-1,1,1)$，故最大值在 $(n-1,1,1)$ 处取得。\n2. 对每个整数 $k\\ge 3$，令 $n=2k-1$。若 $a+b+c=n+1$，则 $F(a,b,c)\\le F(n-3,2,2)$，故最大值在 $(n-3,2,2)$ 处取得。\n3. 对每个满足前述假设且 $c\\ge 3$ 的三元组，均有 $F(a,b,c)\\le F(a+2,b,c-2)$。\n4. 对每个满足前述假设且 $c\\ge 3$、$c\\le b-2$ 的三元组，均有 $F(a,b,c)\\le F(a+2,b-2,c)$。\n\n最后一个条件保证第二种转移保持坐标的大小顺序。",
+      "title": "Braun–Bruegge 关于对称边多面体棱面计数和式的猜想 5.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-204549-0421-BraunBrueggeFacetSumConjecture51",
+  "review_scope": {
+    "boundary_cases": "The first even and odd values n are 4 and 5 with endpoints (3,1,1) and (2,2,2). At c = 3 the first transfer leaves a smallest coordinate of one. The second transfer includes c = b − 2.",
+    "correspondence": {
+      "conclusion": "The target is the conjunction of four nonstrict inequalities in the direction stated on p. 19. The endpoint triples themselves give attainment on the corresponding domains.",
+      "correspondence": "Each frozen README clause maps to its exact Lean fragment. Both endpoints satisfy Admissible and both transfers stay in that domain, with the order premise for the second transfer.",
+      "definitions": "Proposition 4.4 on p. 10 gives the formula specialized to three entries by BraunBrueggeFacetSum.F, with Admissible recording order, positivity, and common parity.",
+      "hypotheses": "The first and second endpoints require k ≥ 2 and k ≥ 3 and their respective sums. The transfers require c ≥ 3, and the second also requires c ≤ b − 2.",
+      "reviewer": "site-review-ZReuG6OiQA9_ZgSFDcZuz-TC_ackK1M1NDHzBzWZFGQ",
+      "scope": "The fixed target is Conjecture 5.1 for the three-coordinate sum F on ordered positive triples of common parity. Theorem 4.9 concerns an upper bound by M(n).",
+      "source_statement": "Conjecture 5.1 on p. 19 of arXiv:2201.13303v4 gives two endpoint maxima and two inequalities for transfers toward the first coordinate."
+    },
+    "dependencies": "The frozen proposition uses Mathlib natural binomial coefficients and finite sums. Proposition 4.4 supplies the source definition, and the pinned TrureTuring declaration is the proposed proof citation.",
+    "domains": "Positive integers a ≥ b ≥ c of common parity correspond to natural triples satisfying Admissible. The bounds on the integer parameter k make its natural-number representation exact.",
+    "nonvacuity": "Each endpoint supplies an admissible tuple for every allowed k. The triples (3,3,3) and (5,5,3) satisfy the first and second transfer premises respectively.",
+    "preparer": "site-publication-dd4822662bf12c8475a889ceef93be9829492aff",
+    "reviewer": "site-review-ZReuG6OiQA9_ZgSFDcZuz-TC_ackK1M1NDHzBzWZFGQ",
+    "source_sha256": "dd2ca40f3fe8687e065d0e2f015ec8c1d9905af1d801f35adc230061564be956",
+    "target_digest": "f0c624b8226da3f4590aaba6f41ed35b56120880978b7729036b32e7b9ac2640"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Braun",
+      "Kaitlin Bruegge"
+    ],
+    "locator": "§5, Conjecture 5.1, p. 19, all four assertions. The function F is defined in Proposition 4.4, §4, p. 10.",
+    "path": "README.md",
+    "prior_credit": "Braun and Bruegge formulated Conjecture 5.1 after establishing the separate upper bound in Theorem 4.9, and report computational evidence for n ≤ 399. The fixed TrureTuring declaration result proves the complete conjunction with the same definitions and hypotheses.",
+    "revision": "dd4822662bf12c8475a889ceef93be9829492aff",
+    "sha256": "dd2ca40f3fe8687e065d0e2f015ec8c1d9905af1d801f35adc230061564be956"
+  },
+  "source_digest": "dd2ca40f3fe8687e065d0e2f015ec8c1d9905af1d801f35adc230061564be956",
+  "sources": {
+    "README.md": {
+      "sha256": "dd2ca40f3fe8687e065d0e2f015ec8c1d9905af1d801f35adc230061564be956"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The three-coordinate specialization of Proposition 4.4. -/\ndef BraunBrueggeFacetSum.F (a b c : ℕ) : ℕ :=\n  ∑ j ∈ Finset.range (c + 1), c.choose j * b.choose ((b - c) / 2 + j) * a.choose ((a - c) / 2 + j)\n\n/-- Positive integers `a ≥ b ≥ c ≥ 1`, all even or all odd: the domain of `BraunBrueggeFacetSum.F` in Proposition 4.4. -/\ndef BraunBrueggeFacetSum.Admissible (a b c : ℕ) : Prop :=\n  b ≤ a ∧ c ≤ b ∧ 1 ≤ c ∧ a % 2 = b % 2 ∧ b % 2 = c % 2\n\n/-- Conjecture 5.1, all four assertions. -/\ndef wishpool_target_prop : Prop :=\n  (∀ k : ℕ, 2 ≤ k → ∀ a b c : ℕ, BraunBrueggeFacetSum.Admissible a b c → a + b + c = 2 * k + 1 →\n      BraunBrueggeFacetSum.F a b c ≤ BraunBrueggeFacetSum.F (2 * k - 1) 1 1) ∧\n    (∀ k : ℕ, 3 ≤ k → ∀ a b c : ℕ, BraunBrueggeFacetSum.Admissible a b c → a + b + c = 2 * k - 1 + 1 →\n      BraunBrueggeFacetSum.F a b c ≤ BraunBrueggeFacetSum.F (2 * k - 1 - 3) 2 2) ∧\n    (∀ a b c : ℕ, BraunBrueggeFacetSum.Admissible a b c → 3 ≤ c → BraunBrueggeFacetSum.F a b c ≤ BraunBrueggeFacetSum.F (a + 2) b (c - 2)) ∧\n    (∀ a b c : ℕ, BraunBrueggeFacetSum.Admissible a b c → 3 ≤ c → c ≤ b - 2 → BraunBrueggeFacetSum.F a b c ≤ BraunBrueggeFacetSum.F (a + 2) (b - 2) c)\n",
+    "state": "preparing",
+    "target_digest": "f0c624b8226da3f4590aaba6f41ed35b56120880978b7729036b32e7b9ac2640"
+  },
+  "target_id": "proposition"
+}
