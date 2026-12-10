@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order allows tied coordinates and the least positive value c = 1. Triples with c = 0 are excluded.",
+      "clause": "ordered-common-parity-domain",
+      "conclusion": "Admissible defines exactly the domain on which the four inequalities compare values of the sum.",
+      "definitions": "The order appears as b ≤ a and c ≤ b. The two equalities of residues modulo two give common parity.",
+      "dependencies": "Admissible uses natural order, natural remainders modulo two, and conjunction in the frozen Target.",
+      "hypotheses": "The premise 1 ≤ c forces every coordinate to be a positive integer by transitivity of the order.",
+      "nonvacuity": "The odd triple (1,1,1) and the even triple (2,2,2) both satisfy the domain predicate.",
+      "quantifiers": "The four assertions quantify over natural triples and use Admissible as a premise for each triple.",
+      "scope_and_credit": "Proposition 4.4 supplies the ordered common-parity setting for the path-length sum, specialized to three entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both j = 0 and j = c are included. For either upper index u ∈ {a,b}, the largest lower index is (u + c)/2 ≤ u.",
+      "clause": "three-coordinate-binomial-sum",
+      "conclusion": "The Lean value is the product of the same three binomial coefficients summed over exactly the same finite range.",
+      "definitions": "For m = (a,b,c), the leading term chooses j from c, and the two factors choose (b − c)/2 + j from b and (a − c)/2 + j from a.",
+      "dependencies": "The target uses Mathlib natural binomial coefficients and finite sums. Exact division here follows from Admissible.",
+      "hypotheses": "The order makes a − c and b − c nonnegative, and common parity makes both differences even.",
+      "nonvacuity": "At (1,1,1), the range contains j = 0 and j = 1, both of which contribute one.",
+      "quantifiers": "The finite sum ranges over every integer j from zero through c by taking Finset.range (c + 1).",
+      "scope_and_credit": "Braun and Bruegge give the t-coordinate formula in Proposition 4.4 on p. 10. Commutativity permits the frozen factor order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first allowed k = 2, n = 4 and the endpoint (3,1,1) has positive ordered odd entries and total five.",
+      "clause": "even-n-endpoint",
+      "conclusion": "The inequality compares every input with F(2k − 1,1,1) using ≤. The endpoint is admissible, has the required total, and attains the maximum.",
+      "definitions": "Substituting n = 2k changes n + 1 to 2k + 1 and n − 1 to 2k − 1 in the first endpoint.",
+      "dependencies": "The first conjunct uses the frozen F and Admissible. The bound k ≥ 2 makes natural subtraction by one exact.",
+      "hypotheses": "The conjunct uses Admissible and the equality a + b + c = 2k + 1. The common parity must be odd for this total.",
+      "nonvacuity": "For each k ≥ 2, (2k − 1,1,1) is an admissible triple and witnesses the sum constraint.",
+      "quantifiers": "The first conjunct quantifies over all natural k with k ≥ 2 and every admissible triple of the specified sum.",
+      "scope_and_credit": "This is the first endpoint assertion of Braun and Bruegge’s Conjecture 5.1 on p. 19, with attainment at the specified tuple.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 3 the endpoint is (2,2,2). For every larger k, 2k − 4 ≥ 2 preserves order and positivity.",
+      "clause": "odd-n-endpoint",
+      "conclusion": "Every input has F(a,b,c) ≤ F(2k − 1 − 3,2,2). That endpoint is admissible and its coordinates sum to 2k, giving attainment.",
+      "definitions": "Replacing n by 2k − 1 gives the endpoint (2k − 1 − 3,2,2), whose first coordinate equals 2k − 4.",
+      "dependencies": "The second conjunct uses F, Admissible and natural subtraction. The bound on k gives 2k − 1 ≥ 5.",
+      "hypotheses": "The conjunct uses Admissible and the sum equality. Since the total is even, the three coordinates have even parity.",
+      "nonvacuity": "For every k ≥ 3 the endpoint itself is an even triple with the prescribed total and satisfies Admissible.",
+      "quantifiers": "The second conjunct quantifies over every natural k with k ≥ 3 and every admissible triple with sum 2k − 1 + 1.",
+      "scope_and_credit": "This is the second endpoint assertion of Conjecture 5.1 on p. 19. Its domain and maximum are those of the sum F.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At c = 3 the new smallest coordinate is one. Since c − 2 ≤ c and a ≤ a + 2, the original order is maintained.",
+      "clause": "transfer-from-third",
+      "conclusion": "The original sum is at most its value on the new triple. The total is preserved, and both changed coordinates retain their parity.",
+      "definitions": "Moving two units from the third coordinate to the first gives the new triple (a + 2,b,c − 2).",
+      "dependencies": "The inequality uses F with its new third coordinate c − 2 in the summation bound and both shifted binomial indices.",
+      "hypotheses": "The source gives a ≥ b ≥ c ≥ 3 with common parity. This is Admissible together with 3 ≤ c.",
+      "nonvacuity": "The admissible triple (3,3,3) satisfies the threshold and maps to the admissible triple (5,3,1).",
+      "quantifiers": "The third conjunct applies to every natural triple satisfying Admissible and c ≥ 3, independent of a chosen total.",
+      "scope_and_credit": "The first transfer in Conjecture 5.1 on p. 19 specifies F(a + 2,b,c − 2). Its binomial indices come from Proposition 4.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality c = b − 2 is retained. The premise c ≥ 3 implies b ≥ 5, so subtraction by two has its usual positive value.",
+      "clause": "transfer-from-second",
+      "conclusion": "The frozen ≤ relation bounds F of the original triple by F of the ordered triple after the second coordinate donates two units.",
+      "definitions": "The new ordered triple has coordinates (a + 2,b − 2,c), with the same total and common parity.",
+      "dependencies": "The fourth conjunct uses the same F and Admissible. Modifying b and a by two preserves the parity equalities.",
+      "hypotheses": "The order after reducing b requires c ≤ b − 2. The other inequality b − 2 ≤ a + 2 follows from b ≤ a.",
+      "nonvacuity": "The triple (5,5,3) satisfies every premise, including the order condition at equality, and maps to (7,3,3).",
+      "quantifiers": "The fourth conjunct applies to all natural triples satisfying Admissible, c ≥ 3, and c ≤ b − 2.",
+      "scope_and_credit": "The final sentence of Conjecture 5.1 on p. 19 requires subtraction to preserve ordering. For the second transfer this yields the added inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ffc0f444a09ec362ee0d3d41df6fcb82d4ca40aea96706d4008bab1ff1afe383",
+  "repository": "lean4human/L4H-20261209-204549-0421-BraunBrueggeFacetSumConjecture51",
+  "reviewer_operation": "site-review-ZReuG6OiQA9_ZgSFDcZuz-TC_ackK1M1NDHzBzWZFGQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four assertions in Conjecture 5.1 on p. 19 of arXiv:2201.13303v4 correspond to the four conjuncts. The domain and the complete t = 3 specialization of Proposition 4.4 on p. 10 are preserved. Each endpoint attains its displayed bound on its own domain. The two transfers use the stated positivity threshold, and the second transfer implements the source requirement that subtraction preserve order. The example on p. 20 assumes x₃ ≥ 5 and its final right-hand binomial lower index is printed in the archived text as (x₁ − x₃)/2 + j. Substitution of (x₁ + 2, x₂, x₃ − 2) into the Proposition 4.4 definition gives (x₁ − x₃ + 4)/2 + j. The frozen statement follows the named transfer in Conjecture 5.1 on p. 19 and Proposition 4.4.",
+  "source_digest": "dd2ca40f3fe8687e065d0e2f015ec8c1d9905af1d801f35adc230061564be956",
+  "target_id": "proposition"
+}
